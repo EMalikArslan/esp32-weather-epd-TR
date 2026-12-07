@@ -15,6 +15,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Modified on 2026-12-07 for the Turkish fork
+ * <https://github.com/EMalikArslan/esp32-weather-epd-TR>: the defaults are set
+ * for Turkey (locale tr_TR and metric units), tr_TR is added to the list of
+ * locales and the font list has a note on Turkish letters. Nothing else in
+ * this file is changed.
+ */
+
 #ifndef __CONFIG_H__
 #define __CONFIG_H__
 
@@ -79,7 +86,8 @@
 //   Dutch (Belgium)                 nl_BE
 //   Portuguese (Brazil)             pt_BR
 //   Spanish (Spain)                 es_ES
-#define LOCALE en_US
+//   Turkish (Turkey)                tr_TR
+#define LOCALE tr_TR
 
 // UNITS
 // Define exactly one macro for each measurement type below.
@@ -88,26 +96,26 @@
 //   Metric   : Celsius
 //   Imperial : Fahrenheit
 // #define UNITS_TEMP_KELVIN
-// #define UNITS_TEMP_CELSIUS
-#define UNITS_TEMP_FAHRENHEIT
+#define UNITS_TEMP_CELSIUS
+// #define UNITS_TEMP_FAHRENHEIT
 
 // UNITS - WIND SPEED
 //   Metric   : Kilometers per Hour
 //   Imperial : Miles per Hour
 // #define UNITS_SPEED_METERSPERSECOND
 // #define UNITS_SPEED_FEETPERSECOND
-// #define UNITS_SPEED_KILOMETERSPERHOUR
-#define UNITS_SPEED_MILESPERHOUR
+#define UNITS_SPEED_KILOMETERSPERHOUR
+// #define UNITS_SPEED_MILESPERHOUR
 // #define UNITS_SPEED_KNOTS
 // #define UNITS_SPEED_BEAUFORT
 
 // UNITS - PRESSURE
 //   Metric   : Millibars
 //   Imperial : Inches of Mercury
-// #define UNITS_PRES_HECTOPASCALS
+#define UNITS_PRES_HECTOPASCALS
 // #define UNITS_PRES_PASCALS
 // #define UNITS_PRES_MILLIMETERSOFMERCURY
-#define UNITS_PRES_INCHESOFMERCURY
+// #define UNITS_PRES_INCHESOFMERCURY
 // #define UNITS_PRES_MILLIBARS
 // #define UNITS_PRES_ATMOSPHERES
 // #define UNITS_PRES_GRAMSPERSQUARECENTIMETER
@@ -116,8 +124,8 @@
 // UNITS - VISIBILITY DISTANCE
 //   Metric   : Kilometers
 //   Imperial : Miles
-// #define UNITS_DIST_KILOMETERS
-#define UNITS_DIST_MILES
+#define UNITS_DIST_KILOMETERS
+// #define UNITS_DIST_MILES
 
 // UNITS - PRECIPITATION (HOURLY)
 // Measure of precipitation.
@@ -135,9 +143,9 @@
 //   Metric   : Millimeters
 //   Imperial : Inches
 // #define UNITS_DAILY_PRECIP_POP
-// #define UNITS_DAILY_PRECIP_MILLIMETERS
+#define UNITS_DAILY_PRECIP_MILLIMETERS
 // #define UNITS_DAILY_PRECIP_CENTIMETERS
-#define UNITS_DAILY_PRECIP_INCHES
+// #define UNITS_DAILY_PRECIP_INCHES
 
 // Hypertext Transfer Protocol (HTTP)
 // HTTP
@@ -252,6 +260,10 @@
 //   Roboto Slab    RobotoSlab_Regular.h     Roboto Slab     Apache v2.0
 //   Ubuntu         Ubuntu_R.h               Ubuntu font     UFL v1.0
 //   Ubuntu Mono    UbuntuMono_R.h           Ubuntu font     UFL v1.0
+//
+// Turkish fork: every font above except Lato also holds the Turkish letters
+// (see fonts/add_turkish_glyphs.py). Lato has no glyphs for them, so do not
+// use it together with LOCALE tr_TR.
 //
 // Adding new fonts is relatively straightforward, see fonts/README.
 //

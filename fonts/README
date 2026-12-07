@@ -43,3 +43,16 @@ What does this script do?
 
 The fonts used for this project could be swapped out relatively easily if
 desired.
+
+Turkish letters (added on 2026-12-07 in the fork esp32-weather-epd-TR):
+  The headers in platformio/lib/esp32-weather-epd-assets/fonts also hold the
+  six Turkish letters that ISO-8859-1 lacks. add_turkish_glyphs.py renders them
+  from the files in ./ttf the same way fontconvert does and puts them where
+  ISO-8859-9 has them (0xD0, 0xDD, 0xDE, 0xF0, 0xFD, 0xFE), replacing the
+  Icelandic letters. All other glyphs stay exactly as they were.
+
+  If you regenerate the headers with ttf_to_adafruit_gfx.sh and move them into
+  place, run this afterwards from the repository root:
+    python3 fonts/add_turkish_glyphs.py
+  It needs freetype-py (pip install freetype-py). Lato has no Turkish glyphs and
+  is skipped. With --check the script only reports and writes nothing.

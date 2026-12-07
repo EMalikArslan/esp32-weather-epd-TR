@@ -15,6 +15,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Modified on 2026-12-07 for the Turkish fork
+ * <https://github.com/EMalikArslan/esp32-weather-epd-TR>: the example location,
+ * the time zone and the date format are set for Turkey. Nothing else in this
+ * file is changed.
+ */
+
 #include <Arduino.h>
 #include "config.h"
 
@@ -79,15 +85,20 @@ const String OWM_ONECALL_VERSION = "3.0";
 // LOCATION
 // Set your latitude and longitude.
 // (used to get weather data as part of API requests to OpenWeatherMap)
-const String LAT = "40.7128";
-const String LON = "-74.0060";
+const String LAT = "41.0082";
+const String LON = "28.9784";
 // City name that will be shown in the top-right corner of the display.
-const String CITY_STRING = "New York";
+// Turkish letters must be written as octal escapes (one byte per letter):
+//   \307 = C cedilla    \347 = c cedilla    \326 = O diaeresis  \366 = o diaeresis
+//   \320 = G breve      \360 = g breve      \334 = U diaeresis  \374 = u diaeresis
+//   \335 = dotted I     \375 = dotless i    \336 = S cedilla    \376 = s cedilla
+// Examples: "\335zmir", "Ankara", "\336anl\375urfa", "Eski\376ehir", "Mu\360la"
+const String CITY_STRING = "\335stanbul";
 
 // TIME
 // For list of time zones see
 // https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
-const char *TIMEZONE = "EST5EDT,M3.2.0,M11.1.0";
+const char *TIMEZONE = "<+03>-3"; // Europe/Istanbul
 // Time format used when displaying sunrise/set times. (Max 11 characters)
 // For more information about formatting see
 // https://man7.org/linux/man-pages/man3/strftime.3.html
@@ -101,7 +112,8 @@ const char *HOUR_FORMAT = "%H";      // 24-hour ex: 01   23
 // Date format used when displaying date in top-right corner.
 // For more information about formatting see
 // https://man7.org/linux/man-pages/man3/strftime.3.html
-const char *DATE_FORMAT = "%a, %B %e"; // ex: Sat, January 1
+// const char *DATE_FORMAT = "%a, %B %e"; // ex: Sat, January 1
+const char *DATE_FORMAT = "%e %B %A";     // ex: 1 Ocak Cumartesi
 // Date/Time format used when displaying the last refresh time along the bottom
 // of the screen.
 // For more information about formatting see

@@ -1,3 +1,5 @@
+> **Türkçe:** [README.tr.md](README.tr.md). This is a fork of [lmarzen/esp32-weather-epd](https://github.com/lmarzen/esp32-weather-epd) that adds a Turkish locale, the Turkish letters to the fonts and a Turkish guide, and sets the defaults for Turkey. The changes are dated 2026-12-07 and listed in README.tr.md; the rendering, network and power code is unchanged.
+
 # ESP32 E-Paper Weather Display
 
 A low-power weather display using a wifi-enabled ESP32 microcontroller and a 7.5" E-Paper display. Weather data is fetched from the OpenWeatherMap API, and an onboard sensor provides indoor temperature and humidity.
