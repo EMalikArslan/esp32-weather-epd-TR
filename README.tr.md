@@ -21,6 +21,7 @@ Fotoğraf özgün projeden alınmıştır, ekranda İngilizce arayüz görünür
 | Varsayılan ayarlar: Türkçe, °C, km/h, hPa, km, mm | `platformio/include/config.h` |
 | Örnek konum İstanbul, Türkiye saat dilimi, "7 Aralık Pazartesi" biçiminde tarih | `platformio/src/config.cpp` |
 | Bu belge | `README.tr.md` |
+| Derleme iş akışı: Python 3.12 (çalıştırıcıda 3.9 artık yok) ve elle başlatma seçeneği | `.github/workflows/build.yaml` |
 
 Çizim, ağ ve güç yönetimi kodu değiştirilmedi. Değişiklikler 7 Aralık 2026 tarihlidir ve özgün projenin 22 Temmuz 2026 tarihli `c78ad15` sürümü üzerine yapılmıştır.
 
@@ -33,6 +34,8 @@ Bilgisayarda sınananlar:
 - Yamalanan yazı tipi dosyalarının tamamı C++ derleyicisinden geçirildi.
 - Projenin kendi tarih biçimlendiricisi Türkçe gün ve ay adlarıyla çalıştırıldı.
 - Yazı tipi dosyalarında eklenen altı harf dışındaki 218 karakter, özgün depodakilerle bit bit aynı.
+
+Derleme: yazılım, bu çatalın varsayılan ayarlarıyla (Türkçe dil, FireBeetle 2 ESP32-E kartı) GitHub Actions üzerinde PlatformIO ile Linux ve Windows'ta derlendi. Güncel sonuç deponun [Actions sekmesindedir](https://github.com/EMalikArslan/esp32-weather-epd-TR/actions).
 
 Gerçek kartta ve e-kâğıt ekranda henüz denenmedi. Kurup denerseniz sonucu [sorun bildirimi](https://github.com/EMalikArslan/esp32-weather-epd-TR/issues) olarak yazmanız çok işe yarar.
 
